@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Prapti (Nunu) — Our World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070514;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-anime-title { font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif; }
+    .font-serif-poetic { font-family: 'Cormorant Garamond', serif; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+
+    .anime-shell {
+      background: radial-gradient(circle at 50% 20%, #1c1238 0%, #0d0921 60%, #060412 100%);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(216, 180, 254, 0.32),
+        0 0 65px rgba(147, 51, 234, 0.25);
+    }
+
+    .anime-glass-card {
+      background: linear-gradient(145deg, rgba(22, 14, 46, 0.82), rgba(11, 7, 26, 0.9));
+      border: 1px solid rgba(232, 198, 255, 0.28);
+      box-shadow:
+        0 18px 42px rgba(4, 2, 14, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .anime-pill-btn {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.26), rgba(168, 85, 247, 0.3));
+      border: 1px solid rgba(249, 168, 212, 0.5);
+      color: #fdf4ff;
+      box-shadow: 0 6px 20px rgba(192, 38, 211, 0.22);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .anime-pill-btn:hover {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.4), rgba(168, 85, 247, 0.44));
+      box-shadow: 0 8px 26px rgba(232, 121, 249, 0.38);
+    }
+    .anime-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .glow-wisteria {
+      color: #f5d0fe;
+      text-shadow:
+        0 2px 14px rgba(192, 132, 252, 0.85),
+        0 0 36px rgba(244, 114, 182, 0.55);
+    }
+
+    .glow-water {
+      color: #bae6fd;
+      text-shadow:
+        0 2px 14px rgba(56, 189, 248, 0.8),
+        0 0 32px rgba(125, 211, 252, 0.45);
+    }
+
+    .glow-gold {
+      color: #fef08a;
+      text-shadow:
+        0 2px 14px rgba(250, 204, 21, 0.78),
+        0 0 32px rgba(251, 146, 60, 0.45);
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-anime-in {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .word-token {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+    .word-token.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .anime-scroll::-webkit-scrollbar { width: 5px; }
+    .anime-scroll::-webkit-scrollbar-track { background: rgba(15, 10, 34, 0.6); }
+    .anime-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f472b6, #a855f7);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center bg-[#05030d]">
+
+  <!-- Native Audio Element for Instant Unmuted Loop -->
+  <audio id="bg-music-player" src="https://file.garden/axZcKIr-dmSH0R7p/Falling%20In%20Love.mp3" autoplay loop playsinline preload="auto"></audio>
+
+  <!-- Main Responsive Stage (Full-bleed on mobile, framed stage on desktop) -->
+  <div
+    id="app-shell"
+    class="anime-shell relative w-full h-full sm:w-[480px] sm:h-[860px] sm:max-h-[95vh] sm:rounded-2xl overflow-hidden flex flex-col"
+  >
+    <!-- Header Bar -->
+    <header class="relative z-30 h-11 px-4 bg-gradient-to-r from-[#180d33]/90 via-[#281552]/90 to-[#180d33]/90 border-b border-fuchsia-300/20 backdrop-blur-md flex items-center justify-between shrink-0 text-fuchsia-50">
+      <div class="flex items-center gap-2 min-w-0">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-300 shrink-0" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="window-title" class="font-serif-poetic italic text-sm sm:text-base font-semibold tracking-wide truncate">
+          01 • Sunset Beach With You
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-300/35 text-[10px] font-semibold text-pink-200 tracking-wider">
+          ♪ BGM
+        </span>
+        <button
+          id="boost-btn"
+          type="button"
+          class="anime-pill-btn px-2.5 py-1 rounded-full text-[10px] font-semibold cursor-pointer"
+        >
+          ♥ Jump
+        </button>
+      </div>
+    </header>
+
+    <!-- 6-Scene Adventure & Promise Selector Bar -->
+    <nav class="relative z-30 bg-[#110a26]/90 border-b border-purple-300/15 px-1.5 py-1.5 grid grid-cols-6 gap-1 shrink-0 backdrop-blur-md">
+      <button type="button" data-scene="0" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer bg-gradient-to-r from-pink-500/35 to-purple-500/35 text-white border border-pink-300/45">
+        BEACH
+      </button>
+      <button type="button" data-scene="1" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5">
+        PEAKS
+      </button>
+      <button type="button" data-scene="2" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5">
+        HYROX
+      </button>
+      <button type="button" data-scene="3" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5">
+        RUN 42K
+      </button>
+      <button type="button" data-scene="4" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5">
+        ART &amp; WORLD
+      </button>
+      <button type="button" data-scene="5" class="scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5">
+        FOR YOU
+      </button>
+    </nav>
+
+    <!-- Smooth Anime World Canvas + Overlay -->
+    <div id="stage-wrapper" class="relative flex-1 w-full h-full overflow-hidden">
+      <canvas id="world-canvas" class="block w-full h-full cursor-pointer"></canvas>
+
+      <!-- Top Scene Banner -->
+      <div id="scene-header-overlay" class="absolute top-4 sm:top-5 inset-x-0 z-20 px-4 text-center pointer-events-none">
+        <span
+          id="scene-badge"
+          class="inline-block px-3.5 py-0.5 rounded-full bg-purple-950/80 border border-fuchsia-300/35 text-[10px] text-amber-200 tracking-[0.22em] uppercase"
+        >
+          STOP 01 / 05 • GOLDEN SHORES
+        </span>
+        <h1
+          id="scene-title"
+          class="font-anime-title text-xl sm:text-2xl glow-wisteria mt-2 leading-snug animate-anime-in"
+        >
+          Beach Sunsets With You
+        </h1>
+        <p
+          id="scene-subtitle"
+          class="font-serif-poetic italic text-base sm:text-lg text-purple-100/95 mt-1 max-w-sm mx-auto leading-snug"
+        >
+          Walking hand-in-hand by the waves with our little pup—every sunset feels like home with you.
+        </p>
+      </div>
+
+      <!-- Final Scene Letter Overlay (Scene 5: FOR YOU) -->
+      <div
+        id="promise-overlay"
+        class="hidden absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 pointer-events-none"
+      >
+        <div class="anime-glass-card w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl pointer-events-auto">
+          <div class="bg-gradient-to-r from-fuchsia-950/85 to-indigo-950/85 px-4 py-2 border-b border-fuchsia-300/25 flex items-center justify-between text-[11px] text-pink-200">
+            <span>🌸 For Prapti (Nunu) — Always You</span>
+            <span>♥</span>
+          </div>
+          <div class="anime-scroll max-h-[54vh] overflow-y-auto p-4 sm:p-5">
+            <p
+              id="promise-letter-text"
+              class="font-handwriting text-[22px] sm:text-[25px] leading-relaxed text-fuchsia-50 whitespace-pre-line"
+            >My dearest Prapti, my Nunu,
+
+I’m fighting for my life right now, and honestly, every single day feels heavy and difficult. I’ve never been good at explaining what’s inside my heart over chat or a phone call—so I created this entire world just to explain it to you properly.
+
+I don’t know what your reaction will be after seeing this website, and I don’t even want to ask why you keep me blocked on your main ID. Just please don’t be another war in my life—be my comfort zone.
+
+Every single place I picture myself in the future—watching sunsets by the beach, standing above the snow in Switzerland, crossing Hyrox and marathon finish lines side by side, growing Paints and Brushes together with you, and exploring Iceland, Italy, and South Korea once PRA rises—has you and our little pup right next to me.
+
+Since 2023, it has always been you. This time, please don’t leave me—stay by my side, because if it’s not you, then it’s no one.
+
+Forever yours ♥</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Interactive Controls -->
+      <div class="absolute bottom-4 inset-x-0 z-20 px-4 flex flex-col items-center gap-2 pointer-events-none">
+        <div class="flex items-center justify-between w-full max-w-sm gap-2 pointer-events-auto">
+          <button
+            id="prev-scene-btn"
+            type="button"
+            class="anime-pill-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+          >
+            ← Prev
+          </button>
+
+          <button
+            id="action-vibe-btn"
+            type="button"
+            class="anime-pill-btn flex-1 py-2 px-3 rounded-full text-xs font-semibold text-center cursor-pointer"
+          >
+            ♥ Tap to Celebrate
+          </button>
+
+          <button
+            id="next-scene-btn"
+            type="button"
+            class="anime-pill-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. AGGRESSIVE AUTOPLAY UNMUTED BGM ("Falling In Love.mp3") + CHIMES
+     * =========================================================================
+     */
+    const bgAudio = document.getElementById('bg-music-player');
+    bgAudio.volume = 0.8;
+
+    let audioCtx = null;
+
+    function forcePlayBgm() {
+      if (!bgAudio) return;
+      bgAudio.muted = false;
+      bgAudio.volume = 0.8;
+      if (bgAudio.paused) {
+        const p = bgAudio.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            bgAudio.muted = true;
+            bgAudio.play().then(() => {
+              setTimeout(() => { bgAudio.muted = false; }, 120);
+            }).catch(() => {});
+          });
+        }
+      }
+    }
+
+    forcePlayBgm();
+    window.addEventListener('DOMContentLoaded', forcePlayBgm);
+    window.addEventListener('load', forcePlayBgm);
+    bgAudio.addEventListener('canplaythrough', forcePlayBgm);
+    ['pointerdown', 'pointermove', 'touchstart', 'touchend', 'click', 'keydown', 'scroll'].forEach((evt) => {
+      window.addEventListener(evt, forcePlayBgm, { passive: true });
+    });
+
+    function playChime(notes, duration = 0.65, volume = 0.045) {
+      try {
+        forcePlayBgm();
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(volume, now + i * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + duration + 0.05);
+        });
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 2. CANVAS SETUP (SMOOTH ANIME RENDERING — ZERO PIXELATION)
+     * =========================================================================
+     */
+    const stageWrapper = document.getElementById('stage-wrapper');
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let W = 440;
+    let H = 760;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeStage() {
+      const rect = stageWrapper.getBoundingClientRect();
+      W = rect.width;
+      H = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /**
+     * =========================================================================
+     * 3. 6 ADVENTURE & PROMISE SCENES (NO JAPAN/TOKYO — SWITZERLAND, ICELAND, ITALY, S. KOREA)
+     * =========================================================================
+     */
+    const SCENES = [
+      {
+        windowTitle: '01 • Sunset Beach With You',
+        badge: 'STOP 01 / 05 • GOLDEN SHORES',
+        title: 'Beach Sunsets With You',
+        titleClass: 'glow-wisteria',
+        subtitle: 'Walking hand-in-hand by the waves with our little pup—every sunset feels like home with you.',
+        mode: 'walk',
+        outfit: 'casual',
+        hasDog: true
+      },
+      {
+        windowTitle: '02 • Swiss Alps & Snowy Peaks',
+        badge: 'STOP 02 / 05 • SWITZERLAND',
+        title: 'Chilling In The Swiss Alps',
+        titleClass: 'glow-water',
+        subtitle: 'Crisp mountain air, snow-dusted peaks in Switzerland, and our pup trotting beside us.',
+        mode: 'walk',
+        outfit: 'winter',
+        hasDog: true
+      },
+      {
+        windowTitle: '03 • Hyrox Doubles Partners',
+        badge: 'STOP 03 / 05 • UNSTOPPABLE TEAM',
+        title: 'Crushing Hyrox Together',
+        titleClass: 'glow-gold',
+        subtitle: 'Sled pushes, sweat & high-fives—unstoppable when you’re my teammate.',
+        mode: 'hyrox',
+        outfit: 'athletic',
+        hasDog: false
+      },
+      {
+        windowTitle: '04 • Running 42.2K Side by Side',
+        badge: 'STOP 04 / 05 • MARATHON FINISH LINE',
+        title: 'Running Marathons Together',
+        titleClass: 'glow-wisteria',
+        subtitle: 'Every kilometer, every stride—crossing every finish line in life with you.',
+        mode: 'run',
+        outfit: 'athletic',
+        hasDog: false
+      },
+      {
+        windowTitle: '05 • Paints & Brushes + World Tour',
+        badge: 'STOP 05 / 05 • ICELAND • ITALY • S. KOREA',
+        title: 'Paints & Brushes Across The World',
+        titleClass: 'glow-gold',
+        subtitle: 'Growing Paints and Brushes together, painting under northern lights, and traveling everywhere once PRA rises.',
+        mode: 'walk',
+        outfit: 'casual',
+        hasDog: true
+      },
+      {
+        windowTitle: '06 • For Prapti (Nunu) — Comfort Zone',
+        badge: 'ALWAYS YOU • OR NO ONE',
+        title: 'Be My Comfort Zone, Nunu',
+        titleClass: 'glow-wisteria',
+        subtitle: 'Read my heart below, Prapti ♥',
+        mode: 'walk',
+        outfit: 'casual',
+        hasDog: true
+      }
+    ];
+
+    let currentScene = 0;
+    let jumpVel = 0;
+    let jumpOffset = 0;
+    let particles = [];
+
+    let wisteriaPetals = Array.from({ length: 30 }, () => ({
+      x: Math.random() * 600,
+      y: Math.random() * 800,
+      vx: -0.45 - Math.random() * 0.65,
+      vy: 0.5 + Math.random() * 0.7,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.05,
+      phase: Math.random() * Math.PI * 2,
+      size: 4 + Math.random() * 4.5,
+      hue: Math.random() < 0.5 ? '#f5d0fe' : '#f9a8d4'
+    }));
+
+    let snowFlakes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * 600,
+      y: Math.random() * 800,
+      vy: 0.7 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2,
+      r: 1.5 + Math.random() * 2.2
+    }));
+
+    function spawnHeartsAndPetals(cx, cy, count = 24) {
+      const palette = ['#f9a8d4', '#f5d0fe', '#fde047', '#bae6fd', '#f472b6'];
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+        const spd = 1.2 + Math.random() * 3.6;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.6,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.008,
+          color: palette[i % palette.length],
+          size: 4 + Math.random() * 4,
+          isHeart: i % 2 === 0
+        });
+      }
+    }
+
+    function triggerCharacterJump() {
+      forcePlayBgm();
+      if (jumpOffset === 0) {
+        jumpVel = -9.2;
+      }
+      playChime([523.25, 659.25, 783.99, 1046.5], 0.7, 0.05);
+      spawnHeartsAndPetals(W * 0.5, H * 0.65, 26);
+    }
+
+    /**
+     * =========================================================================
+     * 4. WORD-BY-WORD FINAL LETTER REVEAL & SCENE SWITCHER
+     * =========================================================================
+     */
+    let letterPrepared = false;
+    let letterRevealed = false;
+
+    function preparePromiseWords() {
+      if (letterPrepared) return;
+      const el = document.getElementById('promise-letter-text');
+      const raw = el.textContent.trim();
+      el.innerHTML = '';
+      letterPrepared = true;
+
+      raw.split('\n').forEach((line, lIdx, arr) => {
+        if (line.trim() === '') {
+          el.appendChild(document.createElement('br'));
+          return;
+        }
+        line.split(/(\s+)/).forEach((part) => {
+          if (/^\s+$/.test(part)) {
+            el.appendChild(document.createTextNode(' '));
+          } else if (part.length > 0) {
+            const span = document.createElement('span');
+            span.className = 'word-token';
+            span.textContent = part;
+            el.appendChild(span);
+          }
+        });
+        if (lIdx < arr.length - 1) el.appendChild(document.createElement('br'));
+      });
+    }
+
+    function revealPromiseWords() {
+      preparePromiseWords();
+      if (letterRevealed) return;
+      letterRevealed = true;
+      const tokens = document.querySelectorAll('#promise-letter-text .word-token');
+      tokens.forEach((tok, idx) => {
+        setTimeout(() => tok.classList.add('shown'), idx * 30);
+      });
+    }
+
+    function switchScene(idx) {
+      currentScene = (idx + SCENES.length) % SCENES.length;
+      const s = SCENES[currentScene];
+
+      document.getElementById('window-title').textContent = s.windowTitle;
+      document.getElementById('scene-badge').textContent = s.badge;
+
+      const titleEl = document.getElementById('scene-title');
+      titleEl.textContent = s.title;
+      titleEl.className = `font-anime-title text-xl sm:text-2xl ${s.titleClass} mt-2 leading-snug animate-anime-in`;
+      document.getElementById('scene-subtitle').textContent = s.subtitle;
+
+      document.querySelectorAll('.scene-tab').forEach((tab, tIdx) => {
+        if (tIdx === currentScene) {
+          tab.className =
+            'scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer bg-gradient-to-r from-pink-500/35 to-purple-500/35 text-white border border-pink-300/45';
+        } else {
+          tab.className =
+            'scene-tab py-1.5 px-0.5 text-[9px] sm:text-[10px] font-semibold rounded-lg text-center cursor-pointer text-purple-200/70 hover:bg-white/5';
+        }
+      });
+
+      const promiseOverlay = document.getElementById('promise-overlay');
+      if (currentScene === 5) {
+        promiseOverlay.classList.remove('hidden');
+        revealPromiseWords();
+        playChime([523.25, 659.25, 783.99, 987.77, 1318.51], 1.1, 0.06);
+        spawnHeartsAndPetals(W * 0.5, H * 0.35, 34);
+      } else {
+        promiseOverlay.classList.add('hidden');
+        playChime([587.33, 880.0], 0.45, 0.045);
+        spawnHeartsAndPetals(W * 0.5, H * 0.65, 16);
+      }
+    }
+
+    document.querySelectorAll('.scene-tab').forEach((tab) => {
+      tab.addEventListener('click', () => switchScene(Number(tab.dataset.scene)));
+    });
+    document.getElementById('prev-scene-btn').addEventListener('click', () => switchScene(currentScene - 1));
+    document.getElementById('next-scene-btn').addEventListener('click', () => switchScene(currentScene + 1));
+    document.getElementById('boost-btn').addEventListener('click', triggerCharacterJump);
+    document.getElementById('action-vibe-btn').addEventListener('click', triggerCharacterJump);
+    canvas.addEventListener('pointerdown', triggerCharacterJump);
+
+    /**
+     * =========================================================================
+     * 5. SMOOTH ANIME CHARACTERS + CUTE SHIBA PUP RENDERERS
+     * =========================================================================
+     */
+    function drawAnimeShibaDog(cx, groundY, t, jumpY) {
+      const stride = Math.sin(t * 9);
+      const bob = Math.abs(stride) * 3.5;
+      const tailWag = Math.sin(t * 11) * 0.38;
+
+      ctx.save();
+      ctx.translate(cx, groundY - bob + jumpY * 0.85);
+
+      // Soft Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, bob - jumpY * 0.85, 16, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Curled Fluffy Tail
+      ctx.save();
+      ctx.translate(-13, -12);
+      ctx.rotate(tailWag);
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(-4, -4, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.arc(-5, -5, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Running Little Legs
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.roundRect(-9 + stride * 3, -7, 4.5, 7, 2);
+      ctx.roundRect(5 - stride * 3, -7, 4.5, 7, 2);
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.ellipse(0, -11, 14, 9.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cream Chest
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.ellipse(6, -10, 8, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Red Scarf Collar
+      ctx.strokeStyle = '#e11d48';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(6, -17, 9, 0.35, 2.2);
+      ctx.stroke();
+
+      // Head & Pointed Ears
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(9, -23, 11.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(2, -31);
+      ctx.lineTo(-1, -41);
+      ctx.lineTo(8, -34);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(12, -33);
+      ctx.lineTo(17, -41);
+      ctx.lineTo(18, -30);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cream Cheeks & Happy Eyes
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath();
+      ctx.ellipse(12, -20, 8.5, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#291509';
+      ctx.lineWidth = 1.7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(8, -24, 2, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(14.5, -24, 2, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.arc(14.5, -20.5, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawAnimeCharacter(cx, groundY, opts) {
+      const { isHer, t, mode, outfit, jumpY } = opts;
+
+      const strideSpeed = mode === 'run' ? 12 : mode === 'hyrox' ? 9 : 6;
+      const phase = t * strideSpeed + (isHer ? 0.55 : 0);
+      const bob = Math.abs(Math.sin(phase)) * (mode === 'run' ? 6 : 3.2);
+      const legSwing = Math.sin(phase) * (mode === 'run' ? 11 : 6.5);
+      const armSwing = -legSwing * 0.8;
+
+      const scale = Math.max(1.05, Math.min(1.28, W / 360));
+      ctx.save();
+      ctx.translate(cx, groundY - bob + jumpY);
+      ctx.scale(scale, scale);
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, (bob - jumpY) / scale, 18, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outfit Palette
+      let coatTop = isHer ? '#f472b6' : '#38bdf8';
+      let coatBot = isHer ? '#9d174d' : '#1e3a8a';
+      if (outfit === 'winter') {
+        coatTop = isHer ? '#f9a8d4' : '#60a5fa';
+        coatBot = isHer ? '#be185d' : '#1d4ed8';
+      } else if (outfit === 'athletic') {
+        coatTop = isHer ? '#fb7185' : '#34d399';
+        coatBot = isHer ? '#e11d48' : '#059669';
+      }
+
+      // Legs
+      ctx.strokeStyle = '#1e1b4b';
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-4, -22);
+      ctx.lineTo(-4 + legSwing, -3);
+      ctx.moveTo(4, -22);
+      ctx.lineTo(4 - legSwing, -3);
+      ctx.stroke();
+
+      // Sneakers
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(-7 + legSwing, -5, 9, 5, 2.5);
+      ctx.roundRect(1 - legSwing, -5, 9, 5, 2.5);
+      ctx.fill();
+
+      // Flowing Long Hair Behind Her
+      if (isHer) {
+        const hairWave = Math.sin(t * 4.5) * 4;
+        ctx.fillStyle = '#1e1338';
+        ctx.beginPath();
+        ctx.moveTo(-11, -64);
+        ctx.quadraticCurveTo(-18 + hairWave, -34, -14 + hairWave * 1.2, -16);
+        ctx.lineTo(11, -16);
+        ctx.quadraticCurveTo(14, -40, 11, -64);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Flowing Anime Haori / Jacket
+      const grad = ctx.createLinearGradient(0, -54, 0, -16);
+      grad.addColorStop(0, coatTop);
+      grad.addColorStop(1, coatBot);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(-10, -52);
+      ctx.lineTo(10, -52);
+      ctx.lineTo(14, -18);
+      ctx.lineTo(-14, -18);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cozy Winter Scarf in Switzerland
+      if (outfit === 'winter') {
+        ctx.fillStyle = isHer ? '#fef08a' : '#f43f5e';
+        ctx.beginPath();
+        ctx.roundRect(-10, -54, 20, 6, 3);
+        ctx.fill();
+      }
+
+      // Head
+      ctx.fillStyle = '#fde6d8';
+      ctx.beginPath();
+      ctx.arc(0, -64, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expressive Anime Eyes & Blush
+      ctx.fillStyle = '#1e1338';
+      ctx.beginPath();
+      ctx.arc(4, -64, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isHer) {
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.6)';
+        ctx.beginPath();
+        ctx.ellipse(2, -60.5, 3, 1.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair Bangs & Delicate Butterfly Hairpin
+        ctx.fillStyle = '#1e1338';
+        ctx.beginPath();
+        ctx.arc(0, -66, 11.5, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.fill();
+
+        ctx.fillStyle = '#e879f9';
+        ctx.beginPath();
+        ctx.ellipse(-9, -72, 5, 3, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(-5, -75, 4, 2.5, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#130d24';
+        ctx.beginPath();
+        ctx.arc(0, -66, 11.5, Math.PI * 0.9, Math.PI * 2.1);
+        ctx.fill();
+      }
+
+      // Arms (Holding Hands when walking, pushing sled in Hyrox, pumping in Marathon)
+      ctx.strokeStyle = '#fde6d8';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (mode === 'hyrox') {
+        ctx.moveTo(4, -46);
+        ctx.lineTo(18, -42);
+      } else if (mode === 'walk' && isHer) {
+        ctx.moveTo(4, -46);
+        ctx.lineTo(15, -36);
+      } else if (mode === 'walk' && !isHer) {
+        ctx.moveTo(-4, -46);
+        ctx.lineTo(-15, -36);
+      } else {
+        ctx.moveTo(0, -46);
+        ctx.lineTo(armSwing, -32);
+      }
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    /**
+     * =========================================================================
+     * 6. 5 SMOOTH ANIME ENVIRONMENTS
+     * =========================================================================
+     */
+    function drawBeachEnvironment(t, groundY) {
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, '#1e1b4b');
+      sky.addColorStop(0.38, '#9d174d');
+      sky.addColorStop(0.72, '#f97316');
+      sky.addColorStop(1, '#fde047');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, groundY);
+
+      const sunX = W * 0.72;
+      const sunY = groundY - 68;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 95);
+      sunGlow.addColorStop(0, '#fef9c3');
+      sunGlow.addColorStop(0.4, 'rgba(253, 224, 71, 0.45)');
+      sunGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 95, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ocean Waves
+      const oceanTop = groundY - 56;
+      const seaGrad = ctx.createLinearGradient(0, oceanTop, 0, groundY - 18);
+      seaGrad.addColorStop(0, '#0369a1');
+      seaGrad.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, oceanTop, W, 38);
+
+      for (let i = 0; i < 12; i++) {
+        const wx = ((i * 64 - t * 38) % (W + 70) + (W + 70)) % (W + 70) - 35;
+        const wy = oceanTop + 7 + (i % 3) * 10;
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(224, 242, 254, 0.75)' : 'rgba(254, 240, 138, 0.65)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.quadraticCurveTo(wx + 14, wy - 3, wx + 28, wy);
+        ctx.stroke();
+      }
+
+      // Golden Beach Sand
+      const sandGrad = ctx.createLinearGradient(0, groundY - 22, 0, H);
+      sandGrad.addColorStop(0, '#facc15');
+      sandGrad.addColorStop(1, '#ca8a04');
+      ctx.fillStyle = sandGrad;
+      ctx.fillRect(0, groundY - 22, W, H - (groundY - 22));
+    }
+
+    function drawMountainEnvironment(t, groundY) {
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, '#091026');
+      sky.addColorStop(0.55, '#1d3b7a');
+      sky.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, groundY);
+
+      const drawPeak = (offset, width, height, bodyCol, capCol) => {
+        const x = ((offset - t * 18) % (W + width) + (W + width)) % (W + width) - width * 0.5;
+        ctx.fillStyle = bodyCol;
+        ctx.beginPath();
+        ctx.moveTo(x - width * 0.5, groundY);
+        ctx.lineTo(x, groundY - height);
+        ctx.lineTo(x + width * 0.5, groundY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = capCol;
+        ctx.beginPath();
+        ctx.moveTo(x - width * 0.18, groundY - height * 0.64);
+        ctx.lineTo(x, groundY - height);
+        ctx.lineTo(x + width * 0.18, groundY - height * 0.64);
+        ctx.quadraticCurveTo(x, groundY - height * 0.54, x - width * 0.18, groundY - height * 0.64);
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      drawPeak(110, 270, 200, '#334155', '#f8fafc');
+      drawPeak(320, 310, 230, '#1e293b', '#ffffff');
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, groundY - 12, W, H - (groundY - 12));
+
+      snowFlakes.forEach((sf) => {
+        sf.y += sf.vy;
+        sf.x += Math.sin(t * 2 + sf.phase) * 0.45;
+        if (sf.y > H) sf.y = -5;
+        if (sf.x > W) sf.x = 0;
+        if (sf.x < 0) sf.x = W;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.beginPath();
+        ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawHyroxEnvironment(t, groundY) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, groundY);
+
+      for (let l = 0; l < 3; l++) {
+        const lx = W * (0.22 + l * 0.28);
+        const beam = ctx.createLinearGradient(lx, 40, lx, groundY);
+        beam.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
+        beam.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(lx - 14, 40);
+        ctx.lineTo(lx - 80, groundY);
+        ctx.lineTo(lx + 80, groundY);
+        ctx.lineTo(lx + 14, 40);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(W * 0.14, groundY - 94, W * 0.72, 36, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HYROX DOUBLES', W * 0.5, groundY - 71);
+
+      ctx.fillStyle = '#18181b';
+      ctx.fillRect(0, groundY - 12, W, H - (groundY - 12));
+
+      for (let m = 0; m < 8; m++) {
+        const mx = ((m * 80 - t * 65) % (W + 80) + (W + 80)) % (W + 80) - 40;
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.roundRect(mx, groundY + 6, 26, 4, 2);
+        ctx.fill();
+      }
+
+      // Weighted Hyrox Sled
+      const sledX = W * 0.5 + 36;
+      const sledY = groundY - 4;
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.roundRect(sledX, sledY - 6, 38, 6, 3);
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(sledX + 5, sledY - 34, 4, 28);
+      ctx.fillRect(sledX + 27, sledY - 34, 4, 28);
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(sledX + 10, sledY - 24, 16, 18, 3);
+      ctx.fill();
+    }
+
+    function drawMarathonEnvironment(t, groundY) {
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, '#1e3a8a');
+      sky.addColorStop(0.55, '#3b82f6');
+      sky.addColorStop(1, '#fed7aa');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, groundY);
+
+      for (let b = 0; b < 7; b++) {
+        const bx = ((b * 95 - t * 28) % (W + 100) + (W + 100)) % (W + 100) - 50;
+        const bh = 65 + (b % 3) * 32;
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(bx, groundY - bh, 52, bh, [6, 6, 0, 0]);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, groundY - 12, W, H - (groundY - 12));
+
+      for (let d = 0; d < 8; d++) {
+        const dx = ((d * 85 - t * 115) % (W + 85) + (W + 85)) % (W + 85) - 40;
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.roundRect(dx, groundY + 12, 34, 4, 2);
+        ctx.fill();
+      }
+
+      // 42.2 KM Finish Arch
+      const archX = ((W * 0.85 - t * 75) % (W + 260) + (W + 260)) % (W + 260) - 130;
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(archX, groundY - 110, 10, 110);
+      ctx.beginPath();
+      ctx.roundRect(archX - 24, groundY - 128, 58, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('42.2K', archX + 5, groundY - 112);
+    }
+
+    function drawArtAndAuroraEnvironment(t, groundY) {
+      // Northern Lights & Wisteria Twilight Sky (Iceland, Switzerland, Italy, S. Korea)
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, '#070414');
+      sky.addColorStop(0.45, '#191040');
+      sky.addColorStop(0.82, '#3b186e');
+      sky.addColorStop(1, '#701a75');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, groundY);
+
+      // Luminous Aurora Borealis Ribbon
+      ctx.save();
+      const aurora = ctx.createLinearGradient(0, H * 0.14, W, H * 0.36);
+      aurora.addColorStop(0, 'rgba(52, 211, 153, 0.25)');
+      aurora.addColorStop(0.5, 'rgba(232, 121, 249, 0.3)');
+      aurora.addColorStop(1, 'rgba(56, 189, 248, 0.25)');
+      ctx.strokeStyle = aurora;
+      ctx.lineWidth = 22;
+      ctx.shadowColor = '#34d399';
+      ctx.shadowBlur = 24;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 16) {
+        const y = H * 0.24 + Math.sin(x * 0.015 + t * 1.4) * 24;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Meadow Ground
+      const meadow = ctx.createLinearGradient(0, groundY - 12, 0, H);
+      meadow.addColorStop(0, '#1e1b4b');
+      meadow.addColorStop(1, '#09071a');
+      ctx.fillStyle = meadow;
+      ctx.fillRect(0, groundY - 12, W, H - (groundY - 12));
+
+      // Paints & Brushes Wooden Artist Easel Beside Them on Slide 5!
+      if (currentScene === 4) {
+        ctx.save();
+        ctx.translate(W * 0.5 + 64, groundY);
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-14, 0);
+        ctx.lineTo(0, -68);
+        ctx.lineTo(14, 0);
+        ctx.moveTo(0, -68);
+        ctx.lineTo(0, 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fffbeb';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-20, -60, 40, 30, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Painted Heart on Canvas
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath();
+        ctx.arc(-4, -46, 4.5, 0, Math.PI * 2);
+        ctx.arc(4, -46, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. MAIN ANIMATION LOOP
+     * =========================================================================
+     */
+    function animate(now) {
+      const t = now * 0.001;
+      const scene = SCENES[currentScene];
+      const groundY = Math.round(H * 0.8);
+
+      if (jumpOffset < 0 || jumpVel !== 0) {
+        jumpOffset += jumpVel;
+        jumpVel += 0.48;
+        if (jumpOffset >= 0) {
+          jumpOffset = 0;
+          jumpVel = 0;
+        }
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (currentScene === 0) {
+        drawBeachEnvironment(t, groundY);
+      } else if (currentScene === 1) {
+        drawMountainEnvironment(t, groundY);
+      } else if (currentScene === 2) {
+        drawHyroxEnvironment(t, groundY);
+      } else if (currentScene === 3) {
+        drawMarathonEnvironment(t, groundY);
+      } else {
+        drawArtAndAuroraEnvironment(t, groundY);
+      }
+
+      // Draw Cute Shiba Pup Companion on Adventure & Promise Slides
+      if (scene.hasDog) {
+        drawAnimeShibaDog(W * 0.5 - 64, groundY, t, jumpOffset);
+      }
+
+      // Draw Him & Her Side by Side!
+      const spacing = scene.mode === 'hyrox' ? 22 : 24;
+      drawAnimeCharacter(W * 0.5 - spacing, groundY, {
+        isHer: true,
+        t,
+        mode: scene.mode,
+        outfit: scene.outfit,
+        jumpY: jumpOffset
+      });
+      drawAnimeCharacter(W * 0.5 + spacing, groundY, {
+        isHer: false,
+        t,
+        mode: scene.mode,
+        outfit: scene.outfit,
+        jumpY: jumpOffset
+      });
+
+      // Glowing Heart Floating Above Them
+      const heartY = groundY - 104 + Math.sin(t * 3.2) * 4 + jumpOffset * 0.6;
+      ctx.save();
+      ctx.fillStyle = '#f9a8d4';
+      ctx.shadowColor = '#f472b6';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(W * 0.5, heartY + 6);
+      ctx.bezierCurveTo(W * 0.5 - 10, heartY - 2, W * 0.5 - 5, heartY - 10, W * 0.5, heartY - 4);
+      ctx.bezierCurveTo(W * 0.5 + 5, heartY - 10, W * 0.5 + 10, heartY - 2, W * 0.5, heartY + 6);
+      ctx.fill();
+      ctx.restore();
+
+      // Ambient Drifting Wisteria Petals
+      wisteriaPetals.forEach((wp) => {
+        wp.phase += 0.025;
+        wp.x += wp.vx + Math.sin(wp.phase) * 0.35;
+        wp.y += wp.vy;
+        wp.rot += wp.vRot;
+        if (wp.y > H + 12) { wp.y = -12; wp.x = Math.random() * W; }
+        if (wp.x < -12) wp.x = W + 12;
+
+        ctx.save();
+        ctx.translate(wp.x, wp.y);
+        ctx.rotate(wp.rot);
+        ctx.fillStyle = wp.hue;
+        ctx.globalAlpha = 0.65;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, wp.size, wp.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Celebration Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y);
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeStage);
+
+    window.onload = function () {
+      forcePlayBgm();
+      resizeStage();
+      preparePromiseWords();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
